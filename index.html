@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ToDo Atlas</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="glow"></div>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Today, deliberately</p>
+          <h1>ToDo Atlas</h1>
+          <p class="sub">静かな地図に、やることをひとつずつ刻む。</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Active</span>
+            <span class="stat-value" id="activeCount">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Done</span>
+            <span class="stat-value" id="doneCount">0</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="composer">
+        <form id="todoForm" autocomplete="off">
+          <div class="input-wrap">
+            <input
+              id="todoInput"
+              type="text"
+              placeholder="今いちばん大事なこと"
+              maxlength="80"
+              required
+            />
+            <button type="submit" class="primary">Add</button>
+          </div>
+          <div class="chips" role="group" aria-label="Filters">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="active">Active</button>
+            <button type="button" class="chip" data-filter="done">Done</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="board">
+        <div class="board-head">
+          <h2>List</h2>
+          <button type="button" id="clearDone" class="ghost">Clear done</button>
+        </div>
+        <ul id="todoList" class="list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="todoItemTemplate">
+      <li class="card">
+        <button class="check" aria-label="Toggle"></button>
+        <div class="content">
+          <p class="title"></p>
+          <p class="meta"></p>
+        </div>
+        <button class="remove" aria-label="Remove">&times;</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
